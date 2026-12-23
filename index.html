@@ -116,12 +116,13 @@ h1 span{display:block;color:#a6a29c}
 .observation h3{margin:0 0 5px;font-size:13px;font-weight:600;color:var(--accent)}
 .observation p{color:#d8d5cf;margin:0;font-size:13px;line-height:1.4}
 
-.stage-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:56px}
+.stage-footer{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 0;min-height:56px}
 .stage-tools,.slide-nav{display:flex;align-items:center;gap:7px}
 .stage-footer button{font-size:13px;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--muted);background:transparent;cursor:pointer}
 .stage-footer button:hover{border-color:var(--muted);color:var(--text)}
 .stage-footer button[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:#25211e}
 .stage-footer .slide-nav button{width:36px;padding:0;font-size:17px;line-height:1}
+.slide-nav{grid-column:2}
 .slide-count{min-width:58px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mode-note{font-size:13px;color:var(--muted)}
 .mode-note a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
@@ -180,7 +181,7 @@ h1{font-size:clamp(48px,5.5vw,88px);letter-spacing:-.07em}
 .reading-panel[data-open="false"]{display:none}
 .stage.is-comparing .reading-panel{opacity:1}
 .observations{grid-template-columns:1fr 1fr}
-.stage-footer{flex-wrap:wrap}
+.stage-footer{display:flex;flex-wrap:wrap;justify-content:center}
 .project-label strong{font-size:20px}
 }
 @media(max-width:520px){
@@ -240,14 +241,14 @@ html{scroll-padding-top:110px}
 </div>
 </div>
 <div class="stage-footer">
-<div class="stage-tools">
-<button id="reading-toggle" type="button" aria-pressed="true" aria-controls="reading-panel">Lecture de l’image</button>
-<span class="mode-note" id="video-note" hidden><span id="video-origin">Les plans avant/après sont tirés de cette vidéo. </span><a id="vimeo-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
-</div>
 <div class="slide-nav" role="group" aria-label="Parcourir les plans">
 <button type="button" id="slide-prev" aria-label="Plan précédent">←</button>
 <span class="slide-count" id="slide-count">1 / 20</span>
 <button type="button" id="slide-next" aria-label="Plan suivant">→</button>
+</div>
+<div class="stage-tools">
+<button id="reading-toggle" type="button" aria-pressed="true" aria-controls="reading-panel">Lecture de l’image</button>
+<span class="mode-note" id="video-note" hidden><span id="video-origin">Les plans avant/après sont tirés de cette vidéo. </span><a id="vimeo-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
 </div>
 </div>
 </div>
