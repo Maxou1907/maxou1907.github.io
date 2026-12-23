@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111110">
-<meta name="description" content="Portfolio de coloriste audiovisuel : comparatifs avant/après et recherches d'étalonnage.">
-<title>Maxence Pauty--Philbert — Coloriste</title>
+<meta name="description" content="Portfolio de Maxence Pauty--Philbert, coloriste : étalonnage vidéo sous DaVinci Resolve, comparatifs avant/après et vidéos finales.">
+<title>Maxence Pauty--Philbert — Coloriste | Étalonnage vidéo</title>
 <link rel="canonical" href="https://maxou1907.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
@@ -13,44 +13,27 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maxence Pauty--Philbert — Portfolio">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Maxence Pauty--Philbert — Coloriste">
-<meta property="og:description" content="Portfolio de coloriste audiovisuel : comparatifs avant/après et recherches d'étalonnage.">
+<meta property="og:title" content="Maxence Pauty--Philbert — Coloriste | Étalonnage vidéo">
+<meta property="og:description" content="Portfolio de Maxence Pauty--Philbert, coloriste : étalonnage vidéo sous DaVinci Resolve, comparatifs avant/après et vidéos finales.">
 <meta property="og:url" content="https://maxou1907.github.io/">
 <meta property="og:image" content="https://maxou1907.github.io/assets/og-portrait.jpg">
 <meta property="og:image:width" content="1067">
 <meta property="og:image:height" content="560">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Maxence Pauty--Philbert — Coloriste">
-<meta name="twitter:description" content="Portfolio de coloriste audiovisuel : comparatifs avant/après et recherches d'étalonnage.">
+<meta name="twitter:title" content="Maxence Pauty--Philbert — Coloriste | Étalonnage vidéo">
+<meta name="twitter:description" content="Portfolio de Maxence Pauty--Philbert, coloriste : étalonnage vidéo sous DaVinci Resolve, comparatifs avant/après et vidéos finales.">
 <meta name="twitter:image" content="https://maxou1907.github.io/assets/og-portrait.jpg">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{color-scheme:dark;--bg:#111110;--text:#f0eeea;--muted:#a9a6a0;--accent:#dfa67c;--line:#34322e;--header-h:81px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-button,a,input{-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-.wrap{width:min(1360px,calc(100% - 112px));margin:auto}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 6px 24px #0002;flex:none}
-.nav{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:13px;font-weight:600;letter-spacing:-.03em}
-.mark{width:26px;height:26px;border-radius:50%;background:conic-gradient(#efb58a,#ae603d,#593a37,#efb58a);position:relative}
-.mark:after{content:"";position:absolute;inset:7px;background:var(--bg);border-radius:50%}
-nav{display:flex;gap:30px;font-size:14px;color:var(--muted)}
-nav a:hover{color:var(--text)}
-nav a[aria-current=page]{color:var(--text);border-bottom:1px solid var(--accent)}
-
 main.wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 .hero{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:28px 0 26px}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
 .heading-row{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:18px}
 h1{font-size:clamp(32px,4vw,54px);font-weight:400;line-height:.98;letter-spacing:-.05em;margin:0}
 h1 span{display:block;color:#a6a29c}
 .intro{max-width:320px;color:var(--muted);margin:0;font-size:15px}
 
 .workspace{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:clamp(150px,14%,200px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:28px}
+.intro strong{display:block;margin-top:6px;color:var(--accent);font-weight:400}
 .project-rail{min-width:0;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);padding-right:17px}
 .rail-heading{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 12px}
 .rail-heading h2{font-size:21px;letter-spacing:-.03em;margin:0;font-weight:500}
@@ -68,7 +51,10 @@ h1 span{display:block;color:#a6a29c}
 .project-main{min-width:0;display:flex;flex-direction:column;min-height:0}
 .project-view{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .project-label{flex:none;display:flex;align-items:center;gap:18px;min-height:36px;margin-bottom:10px}
-.project-label strong{flex:none;font-size:20px;font-weight:500;letter-spacing:-.025em}
+.project-title{flex:none}
+.project-label strong{display:block;font-size:20px;line-height:1.2;font-weight:500;letter-spacing:-.025em}
+.project-credit{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.project-credit:empty{display:none}
 .shot-picker{min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .shot-picker button{flex:none;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:transparent;cursor:pointer}
 .shot-picker button[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:#25211e}
@@ -137,16 +123,10 @@ h1 span{display:block;color:#a6a29c}
 .project-view.is-changing .observation:nth-child(4){animation-delay:.2s}
 @keyframes frame-in{from{opacity:.3;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
 @keyframes detail-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-view.is-changing .stage,.project-view.is-changing .reading-head,.project-view.is-changing .observation{animation:none}.reading-panel,.film-poster img,.film-play{transition:none}}
+@media(prefers-reduced-motion:reduce){.project-view.is-changing .stage,.project-view.is-changing .reading-head,.project-view.is-changing .observation{animation:none}.reading-panel,.film-poster img,.film-play{transition:none}}
 
-footer{flex:none;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px}
-footer a:hover{color:white}
 
 @media(min-width:761px){
-:root{--header-h:64px}
-html{scroll-padding-top:var(--header-h)}
-.wrap{width:min(1760px,calc(100% - 64px))}
 .hero{display:block;padding:38px 0 0}
 .eyebrow{margin-bottom:16px}
 .heading-row{margin-bottom:22px}
@@ -164,7 +144,6 @@ h1{font-size:clamp(48px,5.5vw,88px);letter-spacing:-.07em}
 @media(min-width:761px) and (max-width:1100px),(min-width:761px) and (max-height:700px){.observation p{display:none}.reading-panel{padding-bottom:14px}}
 @media(max-width:1100px){.workspace{gap:20px}}
 @media(max-width:760px){
-.wrap{width:calc(100% - 32px)}
 .hero{display:block;padding:24px 0 40px}
 .heading-row{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}
 .intro{max-width:530px}
@@ -185,26 +164,36 @@ h1{font-size:clamp(48px,5.5vw,88px);letter-spacing:-.07em}
 .project-label strong{font-size:20px}
 }
 @media(max-width:520px){
-.brand{font-size:14px;gap:7px}.mark{width:20px;height:20px}.mark:after{inset:5px}
-nav{gap:12px;font-size:12px}.nav{gap:12px}
-h1{font-size:38px}.eyebrow{font-size:12px}
+h1{font-size:38px}
 .tag{top:10px;font-size:9px;padding:5px 8px}.tag.left{left:10px}.tag.right{right:10px}
 .handle{width:34px;height:34px;font-size:17px}
-.footer-inner{flex-wrap:wrap}
-}
-@media(max-width:420px){
-.nav{height:auto;min-height:70px;flex-wrap:wrap;gap:8px;padding:11px 0}
-.nav nav{gap:15px}
-html{scroll-padding-top:110px}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Maxence Pauty--Philbert",
+  "jobTitle": "Coloriste",
+  "url": "https://maxou1907.github.io/",
+  "image": "https://maxou1907.github.io/assets/og-portrait.jpg",
+  "sameAs": [
+    "https://www.linkedin.com/in/maxence-pauty-philbert-9b99b12a4/"
+  ],
+  "knowsAbout": [
+    "Étalonnage vidéo",
+    "Correction colorimétrique",
+    "DaVinci Resolve"
+  ]
+}
+</script>
 </head>
 <body id="top">
 <header><div class="wrap nav"><a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>Maxence Pauty--Philbert</a><nav aria-label="Navigation principale"><a href="#travail" aria-current="page">Étalonnage</a><a href="about.html">À propos</a><a href="cv.html">CV</a></nav></div></header>
 <main class="wrap">
 <section class="hero" id="travail" aria-labelledby="titre">
 <p class="eyebrow">Portfolio · Postproduction audiovisuelle</p>
-<div class="heading-row"><h1 id="titre">Coloriste<span>audiovisuel.</span></h1><p class="intro">Études et travaux d’étalonnage, de l’image brute à l’image finale.</p></div>
+<div class="heading-row"><h1 id="titre">Coloriste<span>audiovisuel.</span></h1><p class="intro">Études et travaux d’étalonnage, de l’image brute à l’image finale. <strong>Disponible au Canada dès l’été 2027.</strong></p></div>
 <div class="workspace" id="workspace">
 <aside class="project-rail" aria-label="Liste des projets">
   <div class="rail-heading"><h2>Projets</h2><span>7 projets</span></div>
@@ -220,7 +209,7 @@ html{scroll-padding-top:110px}
 </aside>
 <div class="project-main">
 <div class="project-view" id="project-view">
-<div class="project-label"><strong id="project-name" aria-live="polite">3 fois rien</strong><div id="shot-picker" class="shot-picker" role="group" aria-label="Choisir un plan du projet"><button data-group="3fois" data-shot="3fois" aria-pressed="true">Plan 1 · Portrait</button><button data-group="3fois" data-shot="3fois2" aria-pressed="false">Plan 2 · Portrait</button><button data-group="imagination" data-shot="imagination" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="amsterdam" data-shot="amsterdam" aria-pressed="false" hidden>Plan 1 · Profil</button><button data-group="amsterdam" data-shot="amsterdam2" aria-pressed="false" hidden>Plan 2 · Portrait</button><button data-group="nightingale" data-shot="nightingale" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="nightingale" data-shot="nightingale3" aria-pressed="false" hidden>Plan 2 · Danse</button><button data-group="nightingale" data-shot="nightingale4" aria-pressed="false" hidden>Plan 3 · Mouvement</button><button data-group="nightingale" data-shot="nightingale5" aria-pressed="false" hidden>Plan 4 · Détail</button><button data-group="nightingale" data-shot="nightingale6" aria-pressed="false" hidden>Plan 5 · Lecture</button><button data-group="nightingale" data-shot="nightingale2" aria-pressed="false" hidden>Plan 6 · Gros plan</button><button data-group="nightingale" data-shot="nightingale8" aria-pressed="false" hidden>Plan 7 · Mains</button><button data-group="nels" data-shot="nels" aria-pressed="false" hidden>Plan 1 · Fin de journée</button><button data-group="nels" data-shot="nels2" aria-pressed="false" hidden>Plan 2 · Nuit</button><button data-group="ski" data-shot="ski" aria-pressed="false" hidden>Plan 1 · Trajet</button><button data-group="ski" data-shot="ski2" aria-pressed="false" hidden>Plan 2 · Route enneigée</button><button data-group="ski" data-shot="ski3" aria-pressed="false" hidden>Plan 3 · Sapin</button><button data-group="ski" data-shot="ski4" aria-pressed="false" hidden>Plan 4 · Station</button><button data-group="ski" data-shot="ski5" aria-pressed="false" hidden>Plan 5 · Panorama</button><button data-group="ski" data-shot="ski6" aria-pressed="false" hidden>Plan 6 · Montagnes</button></div></div>
+<div class="project-label"><div class="project-title" aria-live="polite"><strong id="project-name">3 fois rien</strong><span class="project-credit" id="project-credit">Court métrage · Étalonnage</span></div><div id="shot-picker" class="shot-picker" role="group" aria-label="Choisir un plan du projet"><button data-group="3fois" data-shot="3fois" aria-pressed="true">Plan 1 · Portrait</button><button data-group="3fois" data-shot="3fois2" aria-pressed="false">Plan 2 · Portrait</button><button data-group="imagination" data-shot="imagination" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="amsterdam" data-shot="amsterdam" aria-pressed="false" hidden>Plan 1 · Profil</button><button data-group="amsterdam" data-shot="amsterdam2" aria-pressed="false" hidden>Plan 2 · Portrait</button><button data-group="nightingale" data-shot="nightingale" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="nightingale" data-shot="nightingale3" aria-pressed="false" hidden>Plan 2 · Danse</button><button data-group="nightingale" data-shot="nightingale4" aria-pressed="false" hidden>Plan 3 · Mouvement</button><button data-group="nightingale" data-shot="nightingale5" aria-pressed="false" hidden>Plan 4 · Détail</button><button data-group="nightingale" data-shot="nightingale6" aria-pressed="false" hidden>Plan 5 · Lecture</button><button data-group="nightingale" data-shot="nightingale2" aria-pressed="false" hidden>Plan 6 · Gros plan</button><button data-group="nightingale" data-shot="nightingale8" aria-pressed="false" hidden>Plan 7 · Mains</button><button data-group="nels" data-shot="nels" aria-pressed="false" hidden>Plan 1 · Fin de journée</button><button data-group="nels" data-shot="nels2" aria-pressed="false" hidden>Plan 2 · Nuit</button><button data-group="ski" data-shot="ski" aria-pressed="false" hidden>Plan 1 · Trajet</button><button data-group="ski" data-shot="ski2" aria-pressed="false" hidden>Plan 2 · Route enneigée</button><button data-group="ski" data-shot="ski3" aria-pressed="false" hidden>Plan 3 · Sapin</button><button data-group="ski" data-shot="ski4" aria-pressed="false" hidden>Plan 4 · Station</button><button data-group="ski" data-shot="ski5" aria-pressed="false" hidden>Plan 5 · Panorama</button><button data-group="ski" data-shot="ski6" aria-pressed="false" hidden>Plan 6 · Montagnes</button></div></div>
 <div class="stage-wrap">
 <div class="stage" id="stage">
 <div class="comparison" data-mode="compare" id="comparison">
@@ -231,7 +220,7 @@ html{scroll-padding-top:110px}
 <input class="range" id="split" type="range" min="0" max="100" value="49" aria-label="Proportion du plan affichée avant étalonnage" aria-valuetext="49 % avant, 51 % après">
 </div>
 <div class="video-frame" id="video-frame" hidden>
-<iframe id="vimeo-player" title="Vidéo finale" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+<iframe id="video-player" title="Vidéo finale" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
 <button class="film-poster" id="film-poster" type="button"><img id="film-still" src="assets/imagination-after.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="film-play" aria-hidden="true">▶</span><span class="film-title"><small>Résultat final</small><span id="film-name">Imagination</span></span></button>
 </div>
 <div class="reading-panel" id="reading-panel" data-open="true">
@@ -248,7 +237,7 @@ html{scroll-padding-top:110px}
 </div>
 <div class="stage-tools">
 <button id="reading-toggle" type="button" aria-pressed="true" aria-controls="reading-panel">Lecture de l’image</button>
-<span class="mode-note" id="video-note" hidden><span id="video-origin">Les plans avant/après sont tirés de cette vidéo. </span><a id="vimeo-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
+<span class="mode-note" id="video-note" hidden><span id="video-origin">Les plans avant/après sont tirés de cette vidéo. </span><a id="video-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
 </div>
 </div>
 </div>
@@ -280,14 +269,23 @@ const projects = {
   ski5: {"name": "Ski", "before": "ski-5-before.jpg", "after": "ski-5-after.jpg", "alt": "Panorama de montagnes enneigées encadré par une structure sombre", "title": "Un panorama alpin,<br>un ciel bleu affirmé.", "palette": ["#0c1d27", "#27546e", "#268cb4", "#909ba3", "#e9e9e9"], "paletteLabel": "Noir bleuté, bleu profond, cyan, gris et blanc", "notes": [["Contraste", "La structure sombre encadre le paysage plus lumineux."], ["Exposition", "La neige gagne en éclat et les reliefs deviennent plus lisibles."], ["Couleurs", "Le bleu du ciel est nettement renforcé."], ["Profondeur", "Les nuances bleues distinguent les montagnes du premier plan."]]},
   ski6: {"name": "Ski", "before": "ski-6-before.jpg", "after": "ski-6-after.jpg", "alt": "Chaîne de montagnes enneigées sous un ciel bleu", "title": "Des sommets lumineux,<br>un bleu profond.", "palette": ["#07344d", "#166a93", "#4f9cbd", "#a6b1b8", "#f1f0eb"], "paletteLabel": "Bleu profond, bleu moyen, bleu clair, gris et blanc", "notes": [["Exposition", "Les surfaces enneigées passent d’un rendu gris à un blanc lumineux."], ["Contraste", "Les versants et les arêtes rocheuses gagnent en relief."], ["Saturation", "Le ciel acquiert un bleu plus intense."], ["Cohérence visuelle", "Le contraste entre neige et ciel prolonge la palette hivernale du projet."]]}
 };
-// Identifiant Vimeo de la vidéo finale de chaque projet : une ligne ici suffit pour l'afficher.
+// Vidéo finale de chaque projet, une ligne par projet : numéro Vimeo (ex. '1256839866') ou identifiant YouTube (les 11 caractères après « watch?v= »).
 const videos = {
   imagination: '1256839866',
   beatrice: '1256831618'
 };
+// Contexte et rôle affichés sous le nom de chaque projet, une ligne par projet.
+const credits = {
+  '3fois': 'Court métrage · Étalonnage',
+  imagination: 'Exercice · Tournage, montage et étalonnage',
+  amsterdam: 'Voyage · Étalonnage',
+  nightingale: 'Clip · Étalonnage',
+  nels: 'Clip · Étalonnage',
+  ski: 'Voyage · Étalonnage · Canon R6 Mark II'
+};
 const $ = id => document.getElementById(id);
 const compare = $('comparison'), slider = $('split'), stage = $('stage'), projectView = $('project-view');
-const shotPicker = $('shot-picker'), videoFrame = $('video-frame'), vimeoPlayer = $('vimeo-player');
+const shotPicker = $('shot-picker'), videoFrame = $('video-frame'), videoPlayer = $('video-player');
 const readingPanel = $('reading-panel'), readingToggle = $('reading-toggle');
 const choices = [...document.querySelectorAll('.project-choice')];
 choices.forEach(choice => {
@@ -309,6 +307,12 @@ const shots = [...shotPicker.querySelectorAll('button')];
 const slides = choices.flatMap(choice => shots
   .filter(shot => shot.dataset.group === choice.dataset.project)
   .map(shot => ({group: shot.dataset.group, key: shot.dataset.shot})));
+slides.forEach(slide => {
+  const position = slides.filter(other => other.group === slide.group).indexOf(slide);
+  const suffix = position === 0 ? '' : projects[slide.key] ? '-' + (position + 1) : '-video';
+  slide.hash = '#' + slide.group + suffix;
+});
+const slideFromHash = () => slides.findIndex(slide => slide.hash === location.hash);
 let current = 0;
 
 slider.addEventListener('input', () => {
@@ -329,13 +333,17 @@ readingToggle.addEventListener('click', () => {
   readingToggle.setAttribute('aria-pressed', String(open));
 });
 
+const isVimeo = id => /^\d+$/.test(id);
 function playFilm(id, autoplay) {
   $('film-poster').hidden = true;
-  vimeoPlayer.src = 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0' + (autoplay ? '&autoplay=1' : '');
+  const embed = isVimeo(id)
+    ? 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0'
+    : 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1';
+  videoPlayer.src = embed + (autoplay ? '&autoplay=1' : '');
 }
 $('film-poster').addEventListener('click', () => {
   playFilm(videos[slides[current].group], true);
-  vimeoPlayer.focus();
+  videoPlayer.focus();
 });
 
 function renderProject(group, key) {
@@ -344,12 +352,14 @@ function renderProject(group, key) {
   const video = videos[group];
   const name = still ? still.name : 'Projet Béatrice BOCENIGO';
   $('project-name').textContent = name;
+  $('project-credit').textContent = credits[group] || '';
   compare.hidden = readingPanel.hidden = readingToggle.hidden = !project;
   videoFrame.hidden = $('video-note').hidden = Boolean(project);
-  vimeoPlayer.removeAttribute('src');
+  videoPlayer.removeAttribute('src');
   if (!project) {
-    vimeoPlayer.title = 'Vidéo finale — ' + name;
-    $('vimeo-link').href = 'https://vimeo.com/' + video;
+    videoPlayer.title = 'Vidéo finale — ' + name;
+    $('video-link').href = (isVimeo(video) ? 'https://vimeo.com/' : 'https://www.youtube.com/watch?v=') + video;
+    $('video-link').textContent = 'Voir sur ' + (isVimeo(video) ? 'Vimeo' : 'YouTube');
     $('video-origin').hidden = !still;
     $('film-poster').hidden = !still;
     $('film-poster').setAttribute('aria-label', 'Lire la vidéo finale — ' + name);
@@ -414,11 +424,16 @@ function show(index) {
   if (activeShot) scrollIntoStrip(shotPicker, activeShot);
   $('slide-count').textContent = (current + 1) + ' / ' + slides.length;
   renderProject(group, key);
+  [current + 1, current - 1].forEach(near => {
+    const project = projects[slides[(near + slides.length) % slides.length].key];
+    if (project) [project.before, project.after].forEach(file => { new Image().src = 'assets/' + file; });
+  });
 }
 
-function goTo(index) {
+function goTo(index, instant) {
   show(index);
-  const behavior = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
+  history.replaceState(null, '', slides[current].hash);
+  const behavior = instant || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
   if (matchMedia('(min-width:761px)').matches) $('workspace').scrollIntoView({block: 'start', behavior});
   else stage.scrollIntoView({block: 'nearest', behavior});
 }
@@ -433,6 +448,22 @@ document.addEventListener('keydown', event => {
   else return;
   event.preventDefault();
 });
-show(0);
+let touch = null;
+projectView.addEventListener('touchstart', event => {
+  const ignored = event.touches.length > 1 || event.target === slider || shotPicker.contains(event.target);
+  touch = ignored ? null : event.touches[0];
+}, {passive: true});
+projectView.addEventListener('touchend', event => {
+  if (!touch) return;
+  const dx = event.changedTouches[0].clientX - touch.clientX;
+  const dy = event.changedTouches[0].clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) goTo(current + (dx < 0 ? 1 : -1));
+}, {passive: true});
+window.addEventListener('hashchange', () => {
+  if (slideFromHash() >= 0) goTo(slideFromHash());
+});
+if (slideFromHash() >= 0) goTo(slideFromHash(), true);
+else show(0);
 </script>
 </body></html>
