@@ -64,7 +64,6 @@ h1 span{display:block;color:#a6a29c}
 .project-choice .project-caption{display:block;font-size:13px;font-weight:600;line-height:1.3;padding:9px 10px 0}
 .project-choice small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
 .project-thumb.video-thumb{display:grid;place-items:center;background:linear-gradient(145deg,#27221e,#151515);color:var(--accent)}
-.video-thumb .play-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dfa67c88;border-radius:50%;font-size:17px;padding-left:2px}
 
 .project-main{min-width:0;display:flex;flex-direction:column;min-height:0}
 .project-view{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
@@ -92,6 +91,18 @@ h1 span{display:block;color:#a6a29c}
 .range::-moz-range-thumb{width:2px;height:2px;border:0;background:transparent}
 
 .video-frame iframe{display:block;width:100%;height:100%;border:0;background:#080808}
+.film-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#080808;color:#fff;cursor:pointer;text-align:left}
+.film-poster:focus-visible{outline-offset:-4px}
+.film-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.film-poster:hover img{transform:scale(1.02)}
+.film-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0003 40%,#0d0d0dd9)}
+.film-play{position:absolute;z-index:1;top:50%;left:50%;display:grid;place-items:center;width:clamp(60px,8vw,104px);aspect-ratio:1;padding-left:.15em;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent);color:#161616;font-size:clamp(22px,2.8vw,38px);box-shadow:0 6px 40px #0009;transition:transform .2s ease}
+.film-poster:hover .film-play{transform:translate(-50%,-50%) scale(1.07)}
+.film-title{position:absolute;z-index:1;left:24px;bottom:20px;font-size:clamp(24px,3.4vw,52px);line-height:1.05;letter-spacing:-.045em}
+.film-title small{display:block;margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.shot-picker .film-shot{border-color:#dfa67c88;color:var(--accent)}
+.shot-picker .film-shot[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#161616}
+.film-badge{position:absolute;z-index:1;top:7px;right:7px;display:grid;place-items:center;width:24px;height:24px;padding-left:2px;border-radius:50%;background:var(--accent);color:#161616;font-size:10px}
 .reading-panel{position:absolute;inset:auto 0 0;z-index:5;pointer-events:none;padding:64px 24px 18px;background:linear-gradient(180deg,transparent,#0d0d0dc9 42%,#0d0d0df2);transition:opacity .3s ease,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .reading-panel[data-open="false"]{opacity:0;transform:translateY(24px);visibility:hidden}
 .stage.is-comparing .reading-panel{opacity:0}
@@ -106,7 +117,7 @@ h1 span{display:block;color:#a6a29c}
 .observation p{color:#d8d5cf;margin:0;font-size:13px;line-height:1.4}
 
 .stage-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:56px}
-.stage-tools,.tabs,.slide-nav{display:flex;align-items:center;gap:7px}
+.stage-tools,.slide-nav{display:flex;align-items:center;gap:7px}
 .stage-footer button{font-size:13px;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--muted);background:transparent;cursor:pointer}
 .stage-footer button:hover{border-color:var(--muted);color:var(--text)}
 .stage-footer button[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:#25211e}
@@ -114,7 +125,7 @@ h1 span{display:block;color:#a6a29c}
 .slide-count{min-width:58px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mode-note{font-size:13px;color:var(--muted)}
 .mode-note a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.comparison[hidden],.video-frame[hidden],.reading-panel[hidden],.stage-footer [hidden],.shot-picker[hidden],.shot-picker button[hidden]{display:none}
+.comparison[hidden],.video-frame[hidden],.film-poster[hidden],.reading-panel[hidden],.stage-footer [hidden],.shot-picker[hidden],.shot-picker button[hidden]{display:none}
 
 .project-view.is-changing .stage{animation:frame-in .4s ease both}
 .project-view.is-changing .reading-head{animation:detail-in .4s .05s ease both}
@@ -125,7 +136,7 @@ h1 span{display:block;color:#a6a29c}
 .project-view.is-changing .observation:nth-child(4){animation-delay:.2s}
 @keyframes frame-in{from{opacity:.3;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
 @keyframes detail-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-view.is-changing .stage,.project-view.is-changing .reading-head,.project-view.is-changing .observation{animation:none}.reading-panel{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-view.is-changing .stage,.project-view.is-changing .reading-head,.project-view.is-changing .observation{animation:none}.reading-panel,.film-poster img,.film-play{transition:none}}
 
 footer{flex:none;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px}
@@ -145,8 +156,6 @@ h1{font-size:clamp(48px,5.5vw,88px);letter-spacing:-.07em}
 .project-choice{position:relative;flex:1 1 0;min-height:0;max-height:130px;padding:0}
 .project-thumb{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .project-thumb img{object-fit:cover}
-.project-thumb.video-thumb{place-items:start end;padding:8px}
-.video-thumb .play-mark{width:26px;height:26px;font-size:11px}
 .project-choice .project-caption{position:absolute;inset:auto 0 0;padding:18px 9px 6px;font-size:12px;background:linear-gradient(transparent,#0d0d0de6 55%)}
 .project-choice small{font-size:11px;margin-top:0;color:#c6c3be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
@@ -205,12 +214,12 @@ html{scroll-padding-top:110px}
 <button class="project-choice" data-project="nightingale" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/nightingale-1-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Nightingale<small>7 plans · Lumière dorée</small></span></button>
 <button class="project-choice" data-project="nels" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/nels-2-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Clip Nels<small>Deux plans · Jour et nuit</small></span></button>
 <button class="project-choice" data-project="ski" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/ski-2-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Ski<small>6 plans · Paysages hivernaux</small></span></button>
-<button class="project-choice" data-project="beatrice" aria-pressed="false"><span class="project-thumb video-thumb"><span class="play-mark" aria-hidden="true">▶</span></span><span class="project-caption">Projet Béatrice BOCENIGO<small>Vidéo</small></span></button>
+<button class="project-choice" data-project="beatrice" aria-pressed="false"><span class="project-thumb video-thumb"></span><span class="project-caption">Projet Béatrice BOCENIGO<small>Vidéo</small></span></button>
 </div>
 </aside>
 <div class="project-main">
 <div class="project-view" id="project-view">
-<div class="project-label"><strong id="project-name" aria-live="polite">3 fois rien</strong><div id="shot-picker" class="shot-picker" role="group" aria-label="Choisir un plan du projet"><button data-group="3fois" data-shot="3fois" aria-pressed="true">Plan 1 · Portrait</button><button data-group="3fois" data-shot="3fois2" aria-pressed="false">Plan 2 · Portrait</button><button data-group="amsterdam" data-shot="amsterdam" aria-pressed="false" hidden>Plan 1 · Profil</button><button data-group="amsterdam" data-shot="amsterdam2" aria-pressed="false" hidden>Plan 2 · Portrait</button><button data-group="nightingale" data-shot="nightingale" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="nightingale" data-shot="nightingale3" aria-pressed="false" hidden>Plan 3 · Danse</button><button data-group="nightingale" data-shot="nightingale4" aria-pressed="false" hidden>Plan 4 · Mouvement</button><button data-group="nightingale" data-shot="nightingale5" aria-pressed="false" hidden>Plan 5 · Détail</button><button data-group="nightingale" data-shot="nightingale6" aria-pressed="false" hidden>Plan 6 · Lecture</button><button data-group="nightingale" data-shot="nightingale2" aria-pressed="false" hidden>Plan 7 · Gros plan</button><button data-group="nightingale" data-shot="nightingale8" aria-pressed="false" hidden>Plan 8 · Mains</button><button data-group="nels" data-shot="nels" aria-pressed="false" hidden>Plan 1 · Fin de journée</button><button data-group="nels" data-shot="nels2" aria-pressed="false" hidden>Plan 2 · Nuit</button><button data-group="ski" data-shot="ski" aria-pressed="false" hidden>Plan 1 · Trajet</button><button data-group="ski" data-shot="ski2" aria-pressed="false" hidden>Plan 2 · Route enneigée</button><button data-group="ski" data-shot="ski3" aria-pressed="false" hidden>Plan 3 · Sapin</button><button data-group="ski" data-shot="ski4" aria-pressed="false" hidden>Plan 4 · Station</button><button data-group="ski" data-shot="ski5" aria-pressed="false" hidden>Plan 5 · Panorama</button><button data-group="ski" data-shot="ski6" aria-pressed="false" hidden>Plan 6 · Montagnes</button></div></div>
+<div class="project-label"><strong id="project-name" aria-live="polite">3 fois rien</strong><div id="shot-picker" class="shot-picker" role="group" aria-label="Choisir un plan du projet"><button data-group="3fois" data-shot="3fois" aria-pressed="true">Plan 1 · Portrait</button><button data-group="3fois" data-shot="3fois2" aria-pressed="false">Plan 2 · Portrait</button><button data-group="imagination" data-shot="imagination" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="amsterdam" data-shot="amsterdam" aria-pressed="false" hidden>Plan 1 · Profil</button><button data-group="amsterdam" data-shot="amsterdam2" aria-pressed="false" hidden>Plan 2 · Portrait</button><button data-group="nightingale" data-shot="nightingale" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="nightingale" data-shot="nightingale3" aria-pressed="false" hidden>Plan 2 · Danse</button><button data-group="nightingale" data-shot="nightingale4" aria-pressed="false" hidden>Plan 3 · Mouvement</button><button data-group="nightingale" data-shot="nightingale5" aria-pressed="false" hidden>Plan 4 · Détail</button><button data-group="nightingale" data-shot="nightingale6" aria-pressed="false" hidden>Plan 5 · Lecture</button><button data-group="nightingale" data-shot="nightingale2" aria-pressed="false" hidden>Plan 6 · Gros plan</button><button data-group="nightingale" data-shot="nightingale8" aria-pressed="false" hidden>Plan 7 · Mains</button><button data-group="nels" data-shot="nels" aria-pressed="false" hidden>Plan 1 · Fin de journée</button><button data-group="nels" data-shot="nels2" aria-pressed="false" hidden>Plan 2 · Nuit</button><button data-group="ski" data-shot="ski" aria-pressed="false" hidden>Plan 1 · Trajet</button><button data-group="ski" data-shot="ski2" aria-pressed="false" hidden>Plan 2 · Route enneigée</button><button data-group="ski" data-shot="ski3" aria-pressed="false" hidden>Plan 3 · Sapin</button><button data-group="ski" data-shot="ski4" aria-pressed="false" hidden>Plan 4 · Station</button><button data-group="ski" data-shot="ski5" aria-pressed="false" hidden>Plan 5 · Panorama</button><button data-group="ski" data-shot="ski6" aria-pressed="false" hidden>Plan 6 · Montagnes</button></div></div>
 <div class="stage-wrap">
 <div class="stage" id="stage">
 <div class="comparison" data-mode="compare" id="comparison">
@@ -222,6 +231,7 @@ html{scroll-padding-top:110px}
 </div>
 <div class="video-frame" id="video-frame" hidden>
 <iframe id="vimeo-player" title="Vidéo finale" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+<button class="film-poster" id="film-poster" type="button"><img id="film-still" src="assets/imagination-after.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="film-play" aria-hidden="true">▶</span><span class="film-title"><small>Résultat final</small><span id="film-name">Imagination</span></span></button>
 </div>
 <div class="reading-panel" id="reading-panel" data-open="true">
 <div class="reading-head"><h2 id="detail-title">Une palette chaude,<br> un relief renforcé.</h2><div class="swatches" id="swatches" aria-label="Palette représentative : bleu nuit, brun, terracotta, beige rosé et crème"><span style="background:#2b3039"></span><span style="background:#514039"></span><span style="background:#a15e40"></span><span style="background:#c48a70"></span><span style="background:#e2af8c"></span></div></div>
@@ -231,12 +241,8 @@ html{scroll-padding-top:110px}
 </div>
 <div class="stage-footer">
 <div class="stage-tools">
-<div class="tabs" id="mode-tabs" role="group" aria-label="Afficher le comparatif ou la vidéo" hidden>
-<button type="button" data-mode="compare" aria-pressed="true">Avant / après</button>
-<button type="button" data-mode="video" aria-pressed="false">▶ Vidéo finale</button>
-</div>
 <button id="reading-toggle" type="button" aria-pressed="true" aria-controls="reading-panel">Lecture de l’image</button>
-<span class="mode-note" id="video-note" hidden><span id="video-origin">Le résultat final, dont l’image est tirée. </span><a id="vimeo-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
+<span class="mode-note" id="video-note" hidden><span id="video-origin">Les plans avant/après sont tirés de cette vidéo. </span><a id="vimeo-link" href="https://vimeo.com/1256839866" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></span>
 </div>
 <div class="slide-nav" role="group" aria-label="Parcourir les plans">
 <button type="button" id="slide-prev" aria-label="Plan précédent">←</button>
@@ -273,24 +279,36 @@ const projects = {
   ski5: {"name": "Ski", "before": "ski-5-before.jpg", "after": "ski-5-after.jpg", "alt": "Panorama de montagnes enneigées encadré par une structure sombre", "title": "Un panorama alpin,<br>un ciel bleu affirmé.", "palette": ["#0c1d27", "#27546e", "#268cb4", "#909ba3", "#e9e9e9"], "paletteLabel": "Noir bleuté, bleu profond, cyan, gris et blanc", "notes": [["Contraste", "La structure sombre encadre le paysage plus lumineux."], ["Exposition", "La neige gagne en éclat et les reliefs deviennent plus lisibles."], ["Couleurs", "Le bleu du ciel est nettement renforcé."], ["Profondeur", "Les nuances bleues distinguent les montagnes du premier plan."]]},
   ski6: {"name": "Ski", "before": "ski-6-before.jpg", "after": "ski-6-after.jpg", "alt": "Chaîne de montagnes enneigées sous un ciel bleu", "title": "Des sommets lumineux,<br>un bleu profond.", "palette": ["#07344d", "#166a93", "#4f9cbd", "#a6b1b8", "#f1f0eb"], "paletteLabel": "Bleu profond, bleu moyen, bleu clair, gris et blanc", "notes": [["Exposition", "Les surfaces enneigées passent d’un rendu gris à un blanc lumineux."], ["Contraste", "Les versants et les arêtes rocheuses gagnent en relief."], ["Saturation", "Le ciel acquiert un bleu plus intense."], ["Cohérence visuelle", "Le contraste entre neige et ciel prolonge la palette hivernale du projet."]]}
 };
+// Identifiant Vimeo de la vidéo finale de chaque projet : une ligne ici suffit pour l'afficher.
 const videos = {
-  'Imagination': {id:'1256839866'},
-  'Projet Béatrice BOCENIGO': {id:'1256831618'}
+  imagination: '1256839866',
+  beatrice: '1256831618'
 };
 const $ = id => document.getElementById(id);
 const compare = $('comparison'), slider = $('split'), stage = $('stage'), projectView = $('project-view');
 const shotPicker = $('shot-picker'), videoFrame = $('video-frame'), vimeoPlayer = $('vimeo-player');
-const modeTabs = $('mode-tabs'), readingPanel = $('reading-panel'), readingToggle = $('reading-toggle');
+const readingPanel = $('reading-panel'), readingToggle = $('reading-toggle');
 const choices = [...document.querySelectorAll('.project-choice')];
-const shots = [...shotPicker.querySelectorAll('button')];
-const modeButtons = [...modeTabs.querySelectorAll('button')];
-const slides = choices.flatMap(choice => {
+choices.forEach(choice => {
   const group = choice.dataset.project;
-  const own = shots.filter(shot => shot.dataset.group === group);
-  return own.length ? own.map(shot => ({group, key: shot.dataset.shot})) : [{group, key: group}];
+  if (!videos[group]) return;
+  const film = document.createElement('button');
+  film.className = 'film-shot';
+  film.dataset.group = group;
+  film.dataset.shot = 'film-' + group;
+  film.textContent = '▶ Vidéo finale';
+  shotPicker.append(film);
+  const badge = document.createElement('span');
+  badge.className = 'film-badge';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.textContent = '▶';
+  choice.querySelector('.project-thumb').append(badge);
 });
+const shots = [...shotPicker.querySelectorAll('button')];
+const slides = choices.flatMap(choice => shots
+  .filter(shot => shot.dataset.group === choice.dataset.project)
+  .map(shot => ({group: shot.dataset.group, key: shot.dataset.shot})));
 let current = 0;
-let video = null;
 
 slider.addEventListener('input', () => {
   const val = Number(slider.value);
@@ -310,31 +328,34 @@ readingToggle.addEventListener('click', () => {
   readingToggle.setAttribute('aria-pressed', String(open));
 });
 
-function setMode(mode) {
-  const videoMode = mode === 'video';
-  compare.hidden = videoMode;
-  readingPanel.hidden = videoMode;
-  readingToggle.hidden = videoMode;
-  videoFrame.hidden = !videoMode;
-  $('video-note').hidden = !videoMode;
-  modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-  if (videoMode) {
-    vimeoPlayer.src = 'https://player.vimeo.com/video/' + video.id + '?title=0&byline=0&portrait=0';
-    $('vimeo-link').href = 'https://vimeo.com/' + video.id;
-  } else {
-    vimeoPlayer.removeAttribute('src');
-  }
+function playFilm(id, autoplay) {
+  $('film-poster').hidden = true;
+  vimeoPlayer.src = 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0' + (autoplay ? '&autoplay=1' : '');
 }
-modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+$('film-poster').addEventListener('click', () => {
+  playFilm(videos[slides[current].group], true);
+  vimeoPlayer.focus();
+});
 
-function renderProject(key) {
+function renderProject(group, key) {
   const project = projects[key];
-  const name = project ? project.name : 'Projet Béatrice BOCENIGO';
-  video = videos[name];
+  const still = projects[group];
+  const video = videos[group];
+  const name = still ? still.name : 'Projet Béatrice BOCENIGO';
   $('project-name').textContent = name;
-  modeTabs.hidden = !project || !video;
-  $('video-origin').hidden = !project;
-  vimeoPlayer.title = 'Vidéo — ' + name;
+  compare.hidden = readingPanel.hidden = readingToggle.hidden = !project;
+  videoFrame.hidden = $('video-note').hidden = Boolean(project);
+  vimeoPlayer.removeAttribute('src');
+  if (!project) {
+    vimeoPlayer.title = 'Vidéo finale — ' + name;
+    $('vimeo-link').href = 'https://vimeo.com/' + video;
+    $('video-origin').hidden = !still;
+    $('film-poster').hidden = !still;
+    $('film-poster').setAttribute('aria-label', 'Lire la vidéo finale — ' + name);
+    $('film-name').textContent = name;
+    if (still) $('film-still').src = 'assets/' + still.after;
+    else playFilm(video, false);
+  }
   if (project) {
     const before = compare.querySelector('.before'), after = compare.querySelector('.after');
     before.src = 'assets/' + project.before;
@@ -361,7 +382,6 @@ function renderProject(key) {
     slider.value = 49;
     slider.dispatchEvent(new Event('input'));
   }
-  setMode(project ? 'compare' : 'video');
   projectView.classList.remove('is-changing');
   void projectView.offsetWidth;
   projectView.classList.add('is-changing');
@@ -376,7 +396,7 @@ function scrollIntoStrip(strip, item) {
   });
 }
 
-function goTo(index) {
+function show(index) {
   current = (index + slides.length) % slides.length;
   const {group, key} = slides[current];
   choices.forEach(choice => {
@@ -392,7 +412,11 @@ function goTo(index) {
   const activeShot = shots.find(shot => shot.dataset.shot === key);
   if (activeShot) scrollIntoStrip(shotPicker, activeShot);
   $('slide-count').textContent = (current + 1) + ' / ' + slides.length;
-  renderProject(key);
+  renderProject(group, key);
+}
+
+function goTo(index) {
+  show(index);
   const behavior = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
   if (matchMedia('(min-width:761px)').matches) $('workspace').scrollIntoView({block: 'start', behavior});
   else stage.scrollIntoView({block: 'nearest', behavior});
@@ -408,6 +432,6 @@ document.addEventListener('keydown', event => {
   else return;
   event.preventDefault();
 });
-$('slide-count').textContent = '1 / ' + slides.length;
+show(0);
 </script>
 </body></html>
