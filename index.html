@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111110">
+<meta name="description" content="Portfolio de coloriste audiovisuel : comparatifs avant/après et recherches d'étalonnage.">
+<title>Maxence Pauty–Philbert — Coloriste</title>
+<style>
+:root{color-scheme:dark;--bg:#111110;--text:#f0eeea;--muted:#a9a6a0;--accent:#dfa67c;--line:#34322e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1360px,calc(100% - 112px));margin:auto}header{border-bottom:1px solid var(--line)}.nav{height:81px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:13px;font-weight:600;letter-spacing:-.03em}.mark{width:26px;height:26px;border-radius:50%;background:conic-gradient(#efb58a,#ae603d,#593a37,#efb58a);position:relative}.mark:after{content:"";position:absolute;inset:7px;background:var(--bg);border-radius:50%}nav{display:flex;gap:30px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--text)}
+.hero{padding-top:46px}.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 16px}.heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:32px}h1{font-size:clamp(50px,7vw,107px);font-weight:400;line-height:.96;letter-spacing:-.07em;margin:0}h1 span{display:block;color:#a6a29c}.intro{max-width:330px;color:var(--muted);margin:0 0 5px;font-size:17px}
+.project-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.project-choice{display:block;width:100%;min-width:0;text-align:left;padding:0 0 12px;background:#191918;border:1px solid var(--line);border-radius:3px;overflow:hidden;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.project-choice:hover{border-color:var(--muted)}
+.project-choice[aria-pressed=true]{border-color:var(--accent);background:#25211e}
+.project-thumb{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#080808}
+.project-thumb img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
+.project-choice .project-caption{display:block;font-size:15px;font-weight:600;line-height:1.35;padding:12px 12px 0}
+.project-choice small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
+@media(max-width:1150px){.project-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.project-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.project-picker{gap:9px}.project-choice .project-caption{padding:9px 9px 0;font-size:14px}.project-choice small{font-size:12px}}
+.shot-picker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 15px}.shot-picker[hidden],.shot-picker button[hidden]{display:none}.shot-picker button{font:inherit;font-size:14px;padding:8px 13px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:transparent;cursor:pointer}.shot-picker button[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:#25211e}.shot-picker button:hover{border-color:var(--muted)}.project-label{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.project-label strong{font-size:20px;font-weight:500;letter-spacing:-.025em}.project-label span{color:var(--muted);font-size:13px;text-align:right}.comparison{position:relative;width:100%;height:auto;aspect-ratio:16/9;background:#080808;overflow:hidden;--split:49%;isolation:isolate;touch-action:pan-y}.comparison img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;pointer-events:none;user-select:none}.comparison .before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0002,transparent 23%);z-index:1}.tag{position:absolute;z-index:2;top:24px;padding:8px 13px;background:#0d0d0dc7;color:white;text-transform:uppercase;letter-spacing:.12em;font-size:12px;border:1px solid #ffffff27;pointer-events:none}.tag.left{left:20px}.tag.right{right:20px}.split-line{position:absolute;z-index:2;left:var(--split);top:0;bottom:0;width:2px;transform:translateX(-1px);background:#fff;pointer-events:none}.handle{position:absolute;top:50%;left:50%;width:48px;height:48px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:#f3f0e9;color:#161616;box-shadow:0 3px 22px #0007;font-size:23px}.range{appearance:none;-webkit-appearance:none;background:transparent;position:absolute;z-index:3;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}.comparison:focus-within{outline:2px solid var(--accent);outline-offset:4px}.comparison[data-mode="before"] .after,.comparison[data-mode="before"] .split-line,.comparison[data-mode="before"] .tag.right,.comparison[data-mode="after"] .before,.comparison[data-mode="after"] .split-line,.comparison[data-mode="after"] .tag.left{display:none}.comparison[data-mode="before"] .before{clip-path:none}
+.controlbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:16px 0 20px}.hint{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:9px}.hint b{font-size:19px;color:var(--accent);font-weight:400}
+.detail{padding:62px 0 68px;display:grid;grid-template-columns:1fr 1.4fr;gap:64px;border-bottom:1px solid var(--line)}h2{font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.04;letter-spacing:-.045em;margin:0}.detail-lead{color:var(--muted);max-width:400px;margin:17px 0 0}.observations{display:grid;grid-template-columns:1fr 1fr;gap:32px 28px}.observation{border-top:1px solid var(--line);padding-top:14px}.observation h3{margin:0 0 8px;font-size:16px;font-weight:600}.observation p{color:var(--muted);margin:0;font-size:15px}.swatches{display:flex;height:35px;margin-top:19px;max-width:340px}.swatches span{flex:1}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;padding:72px 0 86px}.about p:not(.eyebrow){font-size:21px;color:#c6c3be;max-width:640px;margin:3px 0 0;line-height:1.5}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:15px}footer a:hover{color:white}
+@media(max-width:850px){.wrap{width:calc(100% - 44px)}.heading-row{flex-direction:column;align-items:flex-start;gap:19px}.intro{max-width:530px}.detail,.about{grid-template-columns:1fr;gap:28px}.detail,.about{padding:40px 0}.hero{padding-top:35px}.nav{height:70px}nav{gap:16px}.controlbar{flex-wrap:wrap}}
+@media(max-width:520px){.wrap{width:calc(100% - 32px)}.brand{font-size:14px;gap:7px}.mark{width:20px;height:20px}.mark:after{inset:5px}nav{gap:12px;font-size:12px}.nav{gap:12px}h1{font-size:52px}.eyebrow{font-size:12px}.tag{top:12px;font-size:10px;padding:5px 8px}.tag.left{left:10px}.tag.right{right:10px}.handle{width:36px;height:36px;font-size:18px}.observations{gap:24px 17px}.controlbar{gap:10px}.hint{font-size:13px}.project-label strong{font-size:18px}.project-label span{font-size:12px}.footer-inner{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:2px;height:2px}.range::-moz-range-thumb{width:2px;height:2px;border:0;background:transparent}.project-video[hidden]{display:none}.project-video{padding:30px 0 32px;border-bottom:1px solid var(--line)}.video-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}.video-heading h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.03em}.video-heading span{font-size:14px;color:var(--muted)}.project-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080808;object-fit:contain;max-height:80vh}.project-video video:fullscreen{max-height:none;object-fit:contain}@media(max-width:520px){.project-video{padding:22px 0 24px}.video-heading span{font-size:12px}}@media(max-width:420px){.nav{height:auto;min-height:70px;flex-wrap:wrap;gap:8px;padding:11px 0}.nav nav{gap:15px}}.project-thumb.video-thumb{display:grid;place-items:center;background:linear-gradient(145deg,#27221e,#151515);color:var(--accent)}.video-thumb .play-mark{display:grid;place-items:center;width:47px;height:47px;border:1px solid #dfa67c88;border-radius:50%;font-size:20px;padding-left:3px}.project-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#080808}.project-video iframe[hidden],.project-video video[hidden],.comparison[hidden],.controlbar[hidden],.detail[hidden],.video-source[hidden]{display:none}.video-source{display:block;text-align:right;font-size:14px;color:var(--muted);margin:12px 0 0}.video-source a{text-decoration:underline;text-underline-offset:3px}.video-source a:hover{color:var(--text)}
+html{scroll-padding-top:112px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 6px 24px #0002}
+nav a[aria-current=page]{color:var(--text);border-bottom:1px solid var(--accent)}
+.hero{padding-top:38px;padding-bottom:54px}
+.heading-row{margin-bottom:36px}
+h1{font-size:clamp(48px,5.5vw,88px)}
+.workspace{display:grid;grid-template-columns:clamp(210px,21%,280px) minmax(0,1fr);gap:30px;align-items:start}
+.project-main,.project-view,.image-column{min-width:0}
+.project-rail{grid-column:1;grid-row:1;position:sticky;top:105px;border-right:1px solid var(--line);padding-right:17px;min-width:0}
+.rail-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 12px}
+.rail-heading h2{font-size:23px;letter-spacing:-.03em}
+.rail-heading span{font-size:13px;color:var(--muted)}
+.project-picker{display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:calc(100dvh - 170px);min-height:180px;padding:2px 8px 8px 2px;margin:0;scrollbar-width:thin;scrollbar-color:#776553 #1b1a18;overscroll-behavior-y:contain}
+.project-choice{flex:0 0 auto;padding-bottom:9px}
+.project-choice .project-caption{padding:9px 10px 0;font-size:15px}
+.project-choice small{font-size:12px}
+.project-main{grid-column:2;grid-row:1}
+.project-label{padding:0 0 16px;border-top:0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.project-label strong{font-size:24px}
+.image-analysis{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
+.image-analysis[hidden]{display:none}
+.comparison{border:1px solid #3c3934}
+.controlbar{align-items:flex-start;flex-wrap:wrap;padding:12px 0 16px;gap:10px}
+.controlbar .hint{font-size:13px;flex:1 1 150px}
+
+.detail{display:block;min-width:0;padding:2px 0 0;border:none}
+.detail .eyebrow{font-size:11px;letter-spacing:.1em;margin-bottom:12px}
+.detail h2{font-size:clamp(24px,2.4vw,36px);line-height:1.12}
+.detail-lead{font-size:14px;margin:10px 0 0}
+.swatches{height:25px;margin-top:14px}
+.observations{display:grid;grid-template-columns:1fr;gap:11px;margin-top:20px}
+.observation{padding-top:10px}
+.observation h3{font-size:15px;margin-bottom:4px}
+.observation p{font-size:14px;line-height:1.45}
+.tag{top:12px;font-size:10px;padding:6px 8px}.tag.left{left:10px}.tag.right{right:10px}.handle{width:37px;height:37px;font-size:19px}
+.project-video{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.project-view.is-changing .image-column{animation:frame-in .42s ease both}
+.project-view.is-changing .detail>.reading{animation:detail-in .46s .03s ease both}
+.project-view.is-changing .observation{animation:detail-in .38s ease both}
+.project-view.is-changing .observation:nth-child(1){animation-delay:.09s}
+.project-view.is-changing .observation:nth-child(2){animation-delay:.14s}
+.project-view.is-changing .observation:nth-child(3){animation-delay:.19s}
+.project-view.is-changing .observation:nth-child(4){animation-delay:.24s}
+@keyframes frame-in{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes detail-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1450px){.image-analysis{gap:32px}.observation p{font-size:15px}.project-rail{padding-right:22px}}
+@media(max-width:1100px){.wrap{width:calc(100% - 52px)}.workspace{gap:22px}.image-analysis{gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+@media(max-width:960px){.image-analysis{grid-template-columns:1fr}.detail{padding-top:10px}.observations{grid-template-columns:1fr 1fr}.detail h2 br{display:none}.detail h2{font-size:32px}}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column;gap:20px}.project-main,.project-rail{width:100%}.project-rail{position:static;padding:0;border:0}.project-picker{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;min-height:0;padding:2px 2px 10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.project-choice{flex:0 0 clamp(155px,40vw,235px);scroll-snap-align:start}.hero{padding-top:28px}.heading-row{margin-bottom:24px}.project-main{padding:5px 0}.project-label strong{font-size:22px}.wrap{width:calc(100% - 32px)}.rail-heading span{font-size:12px}.tag{top:10px}}
+@media(max-width:420px){html{scroll-padding-top:110px}.observations{grid-template-columns:1fr}.project-label{align-items:flex-start}.project-label span{max-width:45%}}
+@media(prefers-reduced-motion:reduce){.project-view.is-changing .image-column,.project-view.is-changing .detail>.reading,.project-view.is-changing .observation{animation:none}}
+.detail summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary:after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 12px}
+.detail[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.detail summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.detail summary:hover{color:var(--text)}
+.detail:not([open])>:not(summary){display:none}
+.detail .eyebrow{font-size:13px}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap nav"><a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>Maxence Pauty–Philbert</a><nav aria-label="Navigation principale"><a href="#travail" aria-current="page">Étalonnage</a><a href="about.html">À propos</a><a href="cv.html">CV</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="travail" aria-labelledby="titre">
+<p class="eyebrow">Portfolio · Postproduction audiovisuelle</p>
+<div class="heading-row"><h1 id="titre">Coloriste<span>audiovisuel.</span></h1><p class="intro">Études et travaux d’étalonnage, de l’image brute à l’image finale.</p></div>
+<div class="workspace" id="workspace">
+<aside class="project-rail" aria-label="Liste des projets">
+  <div class="rail-heading"><h2>Projets</h2><span>7 projets</span></div>
+<div class="project-picker" role="group" aria-label="Choisir un projet">
+<button class="project-choice" data-project="3fois" aria-pressed="true"><span class="project-thumb"><img src="assets/after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">3 fois rien<small>2 plans · Ambiance chaude</small></span></button>
+<button class="project-choice" data-project="imagination" aria-pressed="false"><span class="project-thumb"><img src="assets/imagination-after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">Imagination<small>Portrait en extérieur</small></span></button>
+<button class="project-choice" data-project="amsterdam" aria-pressed="false"><span class="project-thumb"><img src="assets/amsterdam-after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">Amsterdam — Emma<small>2 plans · Lumière naturelle</small></span></button>
+<button class="project-choice" data-project="nightingale" aria-pressed="false"><span class="project-thumb"><img src="assets/nightingale-1-after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">Nightingale<small>7 plans · Lumière dorée</small></span></button>
+<button class="project-choice" data-project="nels" aria-pressed="false"><span class="project-thumb"><img src="assets/nels-2-after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">Clip Nels<small>Deux plans · Jour et nuit</small></span></button>
+<button class="project-choice" data-project="ski" aria-pressed="false"><span class="project-thumb"><img src="assets/ski-2-after.jpg" alt="" width="1920" height="1080"></span><span class="project-caption">Ski<small>6 plans · Paysages hivernaux</small></span></button>
+<button class="project-choice" data-project="beatrice" aria-pressed="false"><span class="project-thumb video-thumb"><span class="play-mark" aria-hidden="true">▶</span></span><span class="project-caption">Projet Béatrice BOCENIGO<small>Vidéo</small></span></button>
+</div>
+</aside>
+<div class="project-main">
+<div class="project-view" id="project-view">
+<div class="project-label"><strong id="project-name" aria-live="polite">3 fois rien</strong><span id="project-type">Comparatif d'étalonnage · Extrait fixe</span></div>
+<div id="shot-picker" class="shot-picker" role="group" aria-label="Choisir un plan du projet"><button data-group="3fois" data-shot="3fois" aria-pressed="true">Plan 1 · Portrait</button><button data-group="3fois" data-shot="3fois2" aria-pressed="false">Plan 2 · Portrait</button><button data-group="amsterdam" data-shot="amsterdam" aria-pressed="false" hidden>Plan 1 · Profil</button><button data-group="amsterdam" data-shot="amsterdam2" aria-pressed="false" hidden>Plan 2 · Portrait</button><button data-group="nightingale" data-shot="nightingale" aria-pressed="false" hidden>Plan 1 · Portrait</button><button data-group="nightingale" data-shot="nightingale3" aria-pressed="false" hidden>Plan 3 · Danse</button><button data-group="nightingale" data-shot="nightingale4" aria-pressed="false" hidden>Plan 4 · Mouvement</button><button data-group="nightingale" data-shot="nightingale5" aria-pressed="false" hidden>Plan 5 · Détail</button><button data-group="nightingale" data-shot="nightingale6" aria-pressed="false" hidden>Plan 6 · Lecture</button><button data-group="nightingale" data-shot="nightingale2" aria-pressed="false" hidden>Plan 7 · Gros plan</button><button data-group="nightingale" data-shot="nightingale8" aria-pressed="false" hidden>Plan 8 · Mains</button><button data-group="nels" data-shot="nels" aria-pressed="false" hidden>Plan 1 · Fin de journée</button><button data-group="nels" data-shot="nels2" aria-pressed="false" hidden>Plan 2 · Nuit</button><button data-group="ski" data-shot="ski" aria-pressed="false" hidden>Plan 1 · Trajet</button><button data-group="ski" data-shot="ski2" aria-pressed="false" hidden>Plan 2 · Route enneigée</button><button data-group="ski" data-shot="ski3" aria-pressed="false" hidden>Plan 3 · Sapin</button><button data-group="ski" data-shot="ski4" aria-pressed="false" hidden>Plan 4 · Station</button><button data-group="ski" data-shot="ski5" aria-pressed="false" hidden>Plan 5 · Panorama</button><button data-group="ski" data-shot="ski6" aria-pressed="false" hidden>Plan 6 · Montagnes</button></div>
+
+<div class="image-analysis" id="image-analysis">
+<div class="image-column">
+<div class="comparison" data-mode="compare" id="comparison">
+<img class="after" src="assets/after.jpg" alt="Plan étalonné : portrait aux tons chauds et contrastés" width="1920" height="1080">
+<img class="before" src="assets/before.jpg" alt="Même plan avant étalonnage, en profil LOG" width="1920" height="1080">
+<span class="tag left">Avant · LOG</span><span class="tag right">Après · Étalonné</span>
+<div class="split-line"><span class="handle" aria-hidden="true">↔</span></div>
+<input class="range" id="split" type="range" min="0" max="100" value="49" aria-label="Proportion du plan affichée avant étalonnage" aria-valuetext="49 % avant, 51 % après">
+</div>
+<div class="controlbar" id="controlbar"><div class="hint" id="hint"><b aria-hidden="true">↔</b> Déplacez le curseur pour comparer les deux versions.</div></div>
+</div>
+<details class="detail" id="project-detail" open>
+<summary class="eyebrow">Lecture de l’image</summary><div class="reading"><h2 id="detail-title">Une palette chaude,<br>un relief renforcé.</h2><p class="detail-lead">Évolution visible entre l’export LOG et le rendu final du plan.</p><div class="swatches" id="swatches" aria-label="Palette représentative : bleu nuit, brun, terracotta, beige rosé et crème"><span style="background:#2b3039"></span><span style="background:#514039"></span><span style="background:#a15e40"></span><span style="background:#c48a70"></span><span style="background:#e2af8c"></span></div></div>
+<div class="observations" id="observations"><div class="observation"><h3>Contraste</h3><p>Des noirs plus profonds et une meilleure séparation des volumes.</p></div><div class="observation"><h3>Température</h3><p>Une dominante chaude apporte davantage de caractère à la scène.</p></div><div class="observation"><h3>Carnations</h3><p>Des tons de peau plus présents, dans une palette orangée.</p></div><div class="observation"><h3>Couleurs</h3><p>Un arrière-plan aux nuances bleutées contraste avec les teintes chaudes du visage.</p></div></div>
+</details>
+</div>
+<section class="project-video" id="project-video" aria-labelledby="video-title" hidden>
+<div class="video-heading"><h2 id="video-title">Vidéo finale</h2><span id="video-meta">32 s · Full HD</span></div>
+<video id="video-player" controls playsinline preload="none" width="1920" height="1080" aria-label="Vidéo finale du projet Imagination"><p>Votre navigateur ne prend pas en charge la lecture vidéo.</p></video>
+<iframe id="vimeo-player" title="Projet Béatrice BOCENIGO" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen hidden></iframe>
+<p class="video-source" id="vimeo-source" hidden><a href="https://vimeo.com/1256831618?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener noreferrer">Voir sur Vimeo</a></p>
+</section>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>Maxence Pauty–Philbert · Portfolio d’étalonnage</span><a href="#top">Retour en haut</a></div></footer>
+<script>
+const projects = {
+  '3fois': {name:'3 fois rien', before:'before.jpg', after:'after.jpg', alt:'Portrait aux tons chauds et contrastés', title:'Une palette chaude,<br>un relief renforcé.', palette:['#2b3039','#514039','#a15e40','#c48a70','#e2af8c'], paletteLabel:'Bleu nuit, brun, terracotta, beige rosé et crème', notes:[['Contraste','Des noirs plus profonds et une meilleure séparation des volumes.'],['Température','Une dominante chaude apporte davantage de caractère à la scène.'],['Carnations','Des tons de peau plus présents, dans une palette orangée.'],['Couleurs','Un arrière-plan aux nuances bleutées contraste avec les teintes chaudes du visage.' ]]},
+  '3fois2': {name:'3 fois rien', before:'3fois-2-before.jpg', after:'3fois-2-after.jpg', alt:'Portrait de femme en intérieur, avec un tableau coloré en arrière-plan', title:'Des couleurs affirmées,<br>des carnations chaleureuses.', palette:['#194058','#603d32','#b26c52','#d3a344','#dfbb97'], paletteLabel:'Bleu pétrole, brun, terracotta, doré et beige', notes:[['Contraste','Les yeux, les cheveux et le vêtement gagnent en profondeur.'],['Carnations','Le visage devient plus lumineux avec des tonalités chaudes et orangées.'],['Saturation','Les jaunes, oranges et bleus du tableau ressortent davantage.'],['Cohérence visuelle','La palette chaude prolonge l’ambiance du premier portrait tout en faisant ressortir le bleu du vêtement.']]},
+  imagination: {name:'Imagination', before:'imagination-before.jpg', after:'imagination-after.jpg', alt:'Portrait en extérieur, casquette rouge et blanche devant un feuillage vert', title:'Des verts nuancés,<br>un portrait plus vivant.', palette:['#24362c','#576b4d','#a9a078','#b9233e','#d1d2b7'], paletteLabel:'Vert profond, vert olive, beige, rouge et blanc cassé', notes:[['Exposition','Un visage et des hautes lumières plus lisibles que sur le LOG.'],['Contraste','Des noirs plus denses dans la veste et davantage de relief dans le feuillage.'],['Carnations','Une peau plus chaude se distingue des verts de l’arrière-plan.'],['Saturation','Les rouges de la casquette et les tonalités végétales gagnent en présence.']]},
+  amsterdam: {name:'Amsterdam — Emma', before:'amsterdam-before.jpg', after:'amsterdam-after.jpg', alt:'Portrait de profil près d’une fenêtre, manteau brun et arrière-plan verdoyant', title:'Une lumière naturelle,<br>un rendu feutré.', palette:['#263e3e','#495249','#6b4638','#c5a35b','#ded4bc'], paletteLabel:'Bleu vert, vert sombre, brun, ocre et crème', notes:[['Exposition','Le visage s’éclaircit tout en conservant le contraste de la lumière latérale.'],['Contraste','Les ombres gagnent en profondeur, notamment dans les cheveux et le manteau.'],['Carnations','Des tons de peau plus chauds se détachent des nuances froides de la vitre.'],['Couleurs','Les bruns et les rouges sont renforcés, avec des nuances dorées dans l’arrière-plan.']]},
+  amsterdam2: {name:'Amsterdam — Emma', before:'amsterdam-2-before.jpg', after:'amsterdam-2-after.jpg', alt:'Portrait dans les transports, avec une capuche et des éléments bleus dans le décor', title:'Des lumières chaudes,<br>des bleus affirmés.', palette:['#152631','#17607e','#604238','#bc8566','#e8bf7b'], paletteLabel:'Bleu nuit, bleu cyan, brun, pêche et doré', notes:[['Contraste','Les vêtements et les cheveux gagnent en profondeur, donnant davantage de relief au portrait.'],['Carnations','Le visage retrouve des teintes plus chaudes et lumineuses.'],['Couleurs','Les bleus du décor contrastent avec les nuances chaudes du visage et des éclairages.'],['Lumière','Les reflets dorés des éclairages intérieurs renforcent la séparation du sujet et de l’arrière-plan.']]},
+  nightingale: {name:'Nightingale', before:'nightingale-1-before.jpg', after:'nightingale-1-after.jpg', alt:'Portrait de profil en forêt, éclairé en contre-jour', title:'Une forêt automnale,<br>une lumière dorée.', palette:['#211c16','#4b4c23','#9e5e1c','#d99839','#efdcad'], paletteLabel:'Brun profond, vert olive, ocre, ambre et crème', notes:[['Contraste','Des ombres plus denses structurent le cadre et détachent le profil du fond.'],['Température','Le feuillage prend des nuances ambrées et orangées.'],['Carnations','Le visage adopte une tonalité plus chaude tout en restant dans l’ombre.'],['Lumière','Les reflets dorés dans les cheveux et le feuillage renforcent le contre-jour.']]},
+  nightingale2: {name:'Nightingale', before:'nightingale-2-before.jpg', after:'nightingale-2-after.jpg', alt:'Gros plan de deux personnes rapprochées en lumière naturelle', title:'Un gros plan intime,<br>des reflets dorés.', palette:['#241e17','#624021','#b0783b','#d0a063','#e9d8a1'], paletteLabel:'Brun, cuivre, caramel, miel et crème', notes:[['Exposition','Les visages et les reflets dans les cheveux gagnent en luminosité.'],['Contraste','Les ombres restent présentes tandis que les hautes lumières deviennent plus intenses.'],['Carnations','Les nuances chaudes accentuent les volumes des visages.'],['Cohérence visuelle','Les tons miel et les bruns prolongent la palette dorée du portrait précédent.']]},
+  nightingale3: {name:'Nightingale', before:'nightingale-3-before.jpg', after:'nightingale-3-after.jpg', alt:'Danseuse en blanc, bras levés dans une forêt en contre-jour', title:'Un contre-jour doré,<br>une atmosphère lumineuse.', palette:['#382b20','#946332','#d5974a','#e8bf87','#f4e9d8'], paletteLabel:'Brun, ocre, ambre, beige doré et blanc chaud', notes:[['Contraste','Les troncs sombres se détachent d’un feuillage beaucoup plus lumineux.'],['Température','La palette évolue vers des jaunes et des oranges automnaux.'],['Hautes lumières','Le contre-jour devient plus intense, avec une lumière enveloppante.'],['Couleurs','La tenue claire reste distincte des couleurs chaudes du décor.']]},
+  nightingale4: {name:'Nightingale', before:'nightingale-4-before.jpg', after:'nightingale-4-after.jpg', alt:'Danseuse de profil tendant le bras dans une forêt', title:'Des couleurs automnales,<br>un mouvement mis en valeur.', palette:['#2e2c24','#57523a','#a46c2d','#d5a35b','#e6d9c6'], paletteLabel:'Brun, vert olive, ocre, or et beige clair', notes:[['Contraste','Le relief des troncs et des vêtements devient plus marqué.'],['Température','Le feuillage prend des teintes dorées cohérentes avec le plan précédent.'],['Carnations','Les reflets chauds accentuent le profil et le bras éclairé.'],['Lumière','La silhouette ressort dans la lumière de la forêt.']]},
+  nightingale5: {name:'Nightingale', before:'nightingale-5-before.jpg', after:'nightingale-5-after.jpg', alt:'Très gros plan des lèvres et du visage en lumière latérale', title:'Un détail chaleureux,<br>une lumière sculptante.', palette:['#261b13','#55301e','#ad4e32','#c37948','#e3b47c'], paletteLabel:'Brun profond, brun chaud, rouge, cuivre et or', notes:[['Contraste','Les ombres deviennent plus denses autour du visage.'],['Carnations','La peau adopte une tonalité plus chaude et lumineuse.'],['Saturation','Le rouge des lèvres gagne en intensité.'],['Lumière','Les reflets sur les lèvres et la peau accentuent les volumes du gros plan.']]},
+  nightingale6: {name:'Nightingale', before:'nightingale-6-before.jpg', after:'nightingale-6-after.jpg', alt:'Une femme allongée près d’une personne qui tient un livre', title:'Des tons chauds et froids,<br>un moment intime.', palette:['#202d32','#365a50','#71412b','#b28560','#e2d4b8'], paletteLabel:'Bleu sombre, vert, brun, caramel et crème', notes:[['Contraste','Les vêtements et les cheveux gagnent en profondeur.'],['Couleurs','Les bruns et le vert du banc se distinguent davantage.'],['Carnations','Les visages et les mains prennent des tons plus présents et chaleureux.'],['Lumière','Le livre et la tenue claire restent lisibles au sein de la scène.']]},
+  nightingale8: {name:'Nightingale', before:'nightingale-8-before.jpg', after:'nightingale-8-after.jpg', alt:'Gros plan de deux mains jointes devant un fond végétal flou', title:'Des teintes miel,<br>un détail intime.', palette:['#6a502d','#9d762f','#b9ac4b','#c68e62','#e7d2a3'], paletteLabel:'Brun, ocre, jaune vert, caramel et crème', notes:[['Température','La palette évolue vers des tons dorés et chaleureux.'],['Carnations','Les mains ressortent par une tonalité plus lumineuse.'],['Couleurs','Le fond végétal révèle ses jaunes et ses verts.'],['Cohérence visuelle','Les bruns et les teintes miel prolongent l’ambiance automnale des autres plans.']]},
+  nels: {name:'Clip Nels', before:'nels-1-before.jpg', after:'nels-1-after.jpg', alt:'Deux artistes dans un champ à la lumière du soir', title:'Une lumière de fin de journée,<br>des contrastes affirmés.', palette:['#141713','#42522b','#a26a43','#c8a47a','#f6e8c8'], paletteLabel:'Noir, vert olive, terre cuite, ocre et crème', notes:[['Contraste','Les vêtements noirs gagnent en densité et les silhouettes se détachent du champ.'],['Exposition','Les visages et les hautes lumières deviennent plus lisibles que sur le LOG.'],['Température','Le ciel et les herbes adoptent des teintes chaudes de fin de journée.'],['Couleurs','Les nuances dorées du champ contrastent avec les verts du paysage.']]},
+  nels2: {name:'Clip Nels', before:'nels-2-before.jpg', after:'nels-2-after.jpg', alt:'Deux artistes dans un espace boisé éclairé de nuit', title:'Une nuit aux nuances froides,<br>un contraste marqué.', palette:['#101a1c','#1d3432','#2a6050','#617269','#a9aa91'], paletteLabel:'Noir bleuté, vert sombre, vert profond, gris vert et beige', notes:[['Contraste','Les ombres restent profondes, tandis que les surfaces éclairées ressortent davantage.'],['Température','Une dominante froide, entre vert et cyan, transforme l’ambiance nocturne.'],['Couleurs','Les végétaux gagnent en présence et se détachent des pierres plus neutres.'],['Lumière','Les zones éclairées des silhouettes et du décor ressortent au sein d’une image volontairement sombre.']]},
+  ski: {"name": "Ski", "before": "ski-1-before.jpg", "after": "ski-1-after.jpg", "alt": "Habitacle de voiture et main sur le volant", "title": "Un habitacle contrasté,<br>des tons frais.", "palette": ["#101b25", "#304b60", "#64778b", "#967c7f", "#d4c7c3"], "paletteLabel": "Noir bleuté, bleu acier, gris, rose et crème", "notes": [["Contraste", "Les noirs de l’habitacle gagnent en profondeur."], ["Exposition", "La main et le tableau de bord se détachent davantage."], ["Température", "Des nuances froides dominent les ombres."], ["Couleurs", "Les accents bleus du tableau de bord deviennent plus présents."]]},
+  ski2: {"name": "Ski", "before": "ski-2-before.jpg", "after": "ski-2-after.jpg", "alt": "Route enneigée observée à travers le pare-brise", "title": "Un paysage hivernal,<br>une neige lumineuse.", "palette": ["#111b24", "#44566e", "#94a1ba", "#a15c4f", "#e3e5e9"], "paletteLabel": "Noir, bleu gris, gris clair, rouge et blanc", "notes": [["Contraste", "L’intérieur sombre cadre le paysage plus lumineux."], ["Exposition", "Les arbres enneigés et la route gagnent en lisibilité."], ["Température", "Les blancs prennent une nuance froide."], ["Couleurs", "La petite maison rouge ressort dans un environnement peu saturé."]]},
+  ski3: {"name": "Ski", "before": "ski-3-before.jpg", "after": "ski-3-after.jpg", "alt": "Sapin couvert de neige sur fond de ciel gris", "title": "Des blancs lumineux,<br>des textures préservées.", "palette": ["#243142", "#63717f", "#a4a8b4", "#d1d1d8", "#e6e5e9"], "paletteLabel": "Bleu nuit, gris bleuté, gris perle et blanc", "notes": [["Exposition", "Le ciel et la neige deviennent beaucoup plus lumineux."], ["Contraste", "Les branches se distinguent davantage du manteau neigeux."], ["Température", "Une palette froide souligne l’ambiance hivernale."], ["Textures", "Les amas de neige se détachent du feuillage sombre."]]},
+  ski4: {"name": "Ski", "before": "ski-4-before.jpg", "after": "ski-4-after.jpg", "alt": "Personnes à une terrasse de station de ski", "title": "Une scène de station,<br>un rendu lumineux.", "palette": ["#1d334c", "#697c8d", "#9b6449", "#d0b1a3", "#e5e5e3"], "paletteLabel": "Bleu nuit, gris bleu, brun, rose et blanc", "notes": [["Exposition", "Les visages et la neige deviennent plus clairs."], ["Contraste", "Les vêtements gagnent en densité et en présence."], ["Carnations", "Les teintes de peau plus chaudes se distinguent du décor enneigé."], ["Saturation", "Les skis et vêtements colorés ressortent davantage."]]},
+  ski5: {"name": "Ski", "before": "ski-5-before.jpg", "after": "ski-5-after.jpg", "alt": "Panorama de montagnes enneigées encadré par une structure sombre", "title": "Un panorama alpin,<br>un ciel bleu affirmé.", "palette": ["#0c1d27", "#27546e", "#268cb4", "#909ba3", "#e9e9e9"], "paletteLabel": "Noir bleuté, bleu profond, cyan, gris et blanc", "notes": [["Contraste", "La structure sombre encadre le paysage plus lumineux."], ["Exposition", "La neige gagne en éclat et les reliefs deviennent plus lisibles."], ["Couleurs", "Le bleu du ciel est nettement renforcé."], ["Profondeur", "Les nuances bleues distinguent les montagnes du premier plan."]]},
+  ski6: {"name": "Ski", "before": "ski-6-before.jpg", "after": "ski-6-after.jpg", "alt": "Chaîne de montagnes enneigées sous un ciel bleu", "title": "Des sommets lumineux,<br>un bleu profond.", "palette": ["#07344d", "#166a93", "#4f9cbd", "#a6b1b8", "#f1f0eb"], "paletteLabel": "Bleu profond, bleu moyen, bleu clair, gris et blanc", "notes": [["Exposition", "Les surfaces enneigées passent d’un rendu gris à un blanc lumineux."], ["Contraste", "Les versants et les arêtes rocheuses gagnent en relief."], ["Saturation", "Le ciel acquiert un bleu plus intense."], ["Cohérence visuelle", "Le contraste entre neige et ciel prolonge la palette hivernale du projet."]]}
+};
+const compare = document.getElementById('comparison'), slider = document.getElementById('split'), hint = document.getElementById('hint');
+slider.addEventListener('input', () => {
+  const val = Number(slider.value);
+  compare.style.setProperty('--split', val + '%');
+  slider.setAttribute('aria-valuetext', val + ' % avant, ' + (100 - val) + ' % après');
+});
+const shotPicker = document.getElementById('shot-picker');
+const videoSection = document.getElementById('project-video');
+const videoPlayer = document.getElementById('video-player');
+const vimeoPlayer = document.getElementById('vimeo-player');
+const vimeoSource = document.getElementById('vimeo-source');
+const videoTitle = document.getElementById('video-title');
+const videoMeta = document.getElementById('video-meta');
+const controls = document.getElementById('controlbar');
+const detail = document.getElementById('project-detail');
+const imageAnalysis = document.getElementById('image-analysis');
+const projectView = document.getElementById('project-view');
+function animateProject(){projectView.classList.remove('is-changing');void projectView.offsetWidth;projectView.classList.add('is-changing');}
+const projectType = document.getElementById('project-type');
+const videos = {
+  'Imagination': {id:'1256839866',title:'Vidéo finale'},
+  'Projet Béatrice BOCENIGO': {id:'1256831618',title:'Vidéo du projet'}
+};
+function updateVideo(name) {
+  const item = videos[name];
+  videoPlayer.pause();
+  if (videoPlayer.hasAttribute('src')) {videoPlayer.removeAttribute('src');videoPlayer.load();}
+  videoPlayer.hidden = true;
+  vimeoPlayer.hidden = !item;
+  vimeoSource.hidden = !item;
+  videoSection.hidden = !item;
+  if (!item) {
+    vimeoPlayer.removeAttribute('src');
+    return;
+  }
+  const embed = 'https://player.vimeo.com/video/' + item.id + '?title=0&byline=0&portrait=0';
+  if (vimeoPlayer.getAttribute('src') !== embed) vimeoPlayer.src = embed;
+  vimeoPlayer.title = 'Vidéo — ' + name;
+  vimeoSource.querySelector('a').href = 'https://vimeo.com/' + item.id + '?share=copy&fl=sv&fe=ci';
+  videoTitle.textContent = item.title;
+  videoMeta.textContent = 'Vimeo';
+}
+function renderProject(key) {
+  const videoOnly = key === 'beatrice';
+  imageAnalysis.hidden = videoOnly;
+  compare.hidden = videoOnly;
+  controls.hidden = videoOnly;
+  detail.hidden = videoOnly;
+  projectType.textContent = videoOnly ? 'Vidéo' : "Comparatif d’étalonnage · Extrait fixe";
+  if (videoOnly) {
+    document.getElementById('project-name').textContent = 'Projet Béatrice BOCENIGO';
+    updateVideo('Projet Béatrice BOCENIGO');
+    return;
+  }
+  const project = projects[key];
+  updateVideo(project.name);
+  document.getElementById('project-name').textContent = project.name;
+  compare.querySelector('.before').src = 'assets/' + project.before;
+  compare.querySelector('.before').alt = project.alt + ' — avant étalonnage (LOG)';
+  compare.querySelector('.after').src = 'assets/' + project.after;
+  compare.querySelector('.after').alt = project.alt + ' — après étalonnage';
+  document.getElementById('detail-title').innerHTML = project.title;
+  const swatches = document.getElementById('swatches');
+  swatches.setAttribute('aria-label', 'Palette représentative : ' + project.paletteLabel);
+  swatches.replaceChildren(...project.palette.map(color => {const swatch = document.createElement('span');swatch.style.background = color;return swatch;}));
+  document.getElementById('observations').replaceChildren(...project.notes.map(([title,desc]) => {
+    const observation = document.createElement('div');observation.className='observation';const heading=document.createElement('h3');heading.textContent=title;const para=document.createElement('p');para.textContent=desc;observation.append(heading,para);return observation;
+  }));
+  slider.value = 49;slider.dispatchEvent(new Event('input'));
+  animateProject();
+}
+document.querySelectorAll('.project-choice').forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.project;
+  document.querySelectorAll('.project-choice').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  shotPicker.hidden = !['3fois','amsterdam','nightingale','nels','ski'].includes(key);
+  shotPicker.querySelectorAll('button').forEach(shot => {shot.hidden=shot.dataset.group!==key;shot.setAttribute('aria-pressed', String(shot.dataset.shot === key));});
+  renderProject(key);
+  if (window.matchMedia("(max-width:760px)").matches) projectView.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+}));
+shotPicker.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+  shotPicker.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  renderProject(button.dataset.shot);
+}));
+animateProject();
+</script>
+</body></html>
