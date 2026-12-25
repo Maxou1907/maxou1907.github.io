@@ -199,7 +199,7 @@ h1{font-size:38px}
 <div class="heading-row"><h1 id="titre">Coloriste<span>audiovisuel.</span></h1><p class="intro">Études et travaux d’étalonnage, de l’image brute à l’image finale. <strong>Disponible au Canada dès l’été 2027.</strong></p></div>
 <div class="workspace" id="workspace">
 <aside class="project-rail" aria-label="Liste des projets">
-  <div class="rail-heading"><h2>Projets</h2><span>7 projets</span></div>
+  <div class="rail-heading"><h2>Projets</h2><span>8 projets</span></div>
 <div class="project-picker" role="group" aria-label="Choisir un projet">
 <button class="project-choice" data-project="3fois" aria-pressed="true"><span class="project-thumb"><img src="assets/thumbs/after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">3 fois rien<small>2 plans · Ambiance chaude</small></span></button>
 <button class="project-choice" data-project="imagination" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/imagination-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Imagination<small>Portrait en extérieur</small></span></button>
@@ -208,6 +208,7 @@ h1{font-size:38px}
 <button class="project-choice" data-project="nels" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/nels-2-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Clip Nels<small>Deux plans · Jour et nuit</small></span></button>
 <button class="project-choice" data-project="ski" aria-pressed="false"><span class="project-thumb"><img src="assets/thumbs/ski-2-after-thumb.webp" alt="" width="640" height="360" loading="lazy"></span><span class="project-caption">Ski<small>6 plans · Paysages hivernaux</small></span></button>
 <button class="project-choice" data-project="beatrice" aria-pressed="false"><span class="project-thumb video-thumb"></span><span class="project-caption">Projet Béatrice BOCENIGO<small>Vidéo</small></span></button>
+<button class="project-choice" data-project="lu-et-approuve" aria-pressed="false"><span class="project-thumb video-thumb"><img src="https://i.ytimg.com/vi/Jo-vWUWGIZs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" onerror="this.style.display='none'"></span><span class="project-caption">Lu et approuvé par Vassili Schneider<small>France TV Culture · Vidéo</small></span></button>
 </div>
 </aside>
 <div class="project-main">
@@ -275,7 +276,12 @@ const projects = {
 // Vidéo finale de chaque projet, une ligne par projet : numéro Vimeo (ex. '1256839866') ou identifiant YouTube (les 11 caractères après « watch?v= »).
 const videos = {
   imagination: '1256839866',
-  beatrice: '1256831618'
+  beatrice: '1256831618',
+  'lu-et-approuve': 'Jo-vWUWGIZs'
+};
+const videoTitles = {
+  beatrice: 'Projet Béatrice BOCENIGO',
+  'lu-et-approuve': 'Lu et approuvé par Vassili Schneider'
 };
 // Contexte et rôle affichés sous le nom de chaque projet, une ligne par projet.
 const credits = {
@@ -284,7 +290,8 @@ const credits = {
   amsterdam: 'Voyage · Étalonnage',
   nightingale: 'Clip · Étalonnage',
   nels: 'Clip · Étalonnage',
-  ski: 'Voyage · Étalonnage · Canon R6 Mark II'
+  ski: 'Voyage · Étalonnage · Canon R6 Mark II',
+  'lu-et-approuve': 'France TV Culture · Vidéo finale'
 };
 const $ = id => document.getElementById(id);
 const compare = $('comparison'), slider = $('split'), stage = $('stage'), projectView = $('project-view');
@@ -353,7 +360,7 @@ function renderProject(group, key) {
   const project = projects[key];
   const still = projects[group];
   const video = videos[group];
-  const name = still ? still.name : 'Projet Béatrice BOCENIGO';
+  const name = still ? still.name : videoTitles[group];
   $('project-name').textContent = name;
   $('project-credit').textContent = credits[group] || '';
   compare.hidden = readingPanel.hidden = readingToggle.hidden = !project;
